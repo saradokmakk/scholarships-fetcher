@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+db.sqlite3
+media/
+staticfiles/
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+tok
+*.token
+*.key
+*.pem
