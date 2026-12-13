@@ -1,0 +1,33 @@
+<header class="navbar">
+  <nav class="container navbar__inner">
+    <a href="{% url 'home' %}" class="logo">
+      <span class="logo__icon">🎓</span> ScholarFinder
+    </a>
+
+    <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <div class="navbar__menu" id="menu">
+      <div class="navbar__links">
+        <a href="#">Browse scholarships</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#destinations">Destinations</a>
+      </div>
+
+            <div class="navbar__auth">
+        {% if user.is_authenticated %}
+          <span class="muted">Hi, {{ user.username }}</span>
+          {% if user.is_staff_member %}
+            <a href="{% url 'admin:index' %}" class="btn btn--ghost">Dashboard</a>
+          {% endif %}
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--ghost">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn--ghost">Log in</a>
+          <a href="{% url 'accounts:signup' %}" class="btn btn--primary">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>

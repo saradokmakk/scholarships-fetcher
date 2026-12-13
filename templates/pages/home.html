@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}ScholarFinder · Find scholarships that fit you{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero__inner">
+    <span class="badge">Bachelor · Master · PhD</span>
+    <h1>Find scholarships that <span class="highlight">actually fit you</span></h1>
+    <p class="hero__text">
+      Search verified opportunities by degree, country, language and funding,
+      and never miss a deadline again.
+    </p>
+
+    <!-- Search (will point to the scholarship list in Phase 1) -->
+    <form action="#" method="get" class="search">
+      <input type="text" name="q" placeholder="Field of study, e.g. Computer Science" aria-label="Keyword">
+
+      <select name="degree" aria-label="Degree">
+        <option value="">Any degree</option>
+        <option value="bachelor">Bachelor</option>
+        <option value="master">Master</option>
+        <option value="phd">PhD</option>
+      </select>
+
+      <select name="funding" aria-label="Funding">
+        <option value="">Any funding</option>
+        <option value="full">Fully funded</option>
+        <option value="partial">Partial</option>
+        <option value="tuition">Tuition only</option>
+      </select>
+
+      <button type="submit" class="btn btn--primary">Search</button>
+    </form>
+
+    <p class="muted small">Every listing is reviewed by our team and links to the official source.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container section">
+  <div class="grid-3">
+    <div class="card">
+      <div class="card__icon card__icon--indigo">🔎</div>
+      <h3>Smart filters</h3>
+      <p>Filter by degree, destination, language of study, gender eligibility and funding type.</p>
+    </div>
+    <div class="card">
+      <div class="card__icon card__icon--green">✅</div>
+      <h3>Human-verified</h3>
+      <p>AI helps us find opportunities. Our staff check every one before it goes live.</p>
+    </div>
+    <div class="card">
+      <div class="card__icon card__icon--amber">⏰</div>
+      <h3>Deadline reminders</h3>
+      <p>Save scholarships, track your applications, and get reminded before deadlines close.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="section section--white">
+  <div class="container">
+    <h2 class="center">How it works</h2>
+    <p class="center muted">Three steps from searching to applying.</p>
+
+    <ol class="steps grid-3">
+      <li>
+        <span class="step__num">1</span>
+        <h3>Create your profile</h3>
+        <p>Tell us your degree, field, nationality and languages.</p>
+      </li>
+      <li>
+        <span class="step__num">2</span>
+        <h3>Get matched</h3>
+        <p>See the scholarships you're eligible for, ranked by how well they fit.</p>
+      </li>
+      <li>
+        <span class="step__num">3</span>
+        <h3>Track &amp; apply</h3>
+        <p>Save favourites, follow your progress, and apply on the official site.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="container section">
+  <h2>Popular destinations</h2>
+  <p class="muted">Explore opportunities by country.</p>
+
+  <div class="chips">
+    {% for flag, country in destinations %}
+      <a href="#" class="chip">{{ flag }} {{ country }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="container section--bottom">
+  <div class="cta">
+    <h2>Your next opportunity is out there</h2>
+    <p>Create a free account to save scholarships and get deadline reminders.</p>
+    <a href="{% url 'accounts:signup' %}" class="btn btn--white">Get started, it's free</a>
+  </div>
+</section>
+
+{% endblock %}
